@@ -67,7 +67,25 @@ export const featuredProjects: Project[] = [
   },
 ];
 
-export const achievements = [{ event: "Future U", result: "1st Place", headline: "1st" }];
+export type Achievement = {
+  event: string;
+  result: string;
+  headline: string;
+  description?: string;
+  date?: string;
+  image?: string;
+};
+
+export const achievements: Achievement[] = [
+  {
+    event: "Future U",
+    result: "1st Place",
+    headline: "1st",
+    description: "2-Day AI Product Building Hackathon organised by SOPHYRA & BITM.",
+    date: "August 2026",
+    image: "/images/achievements/future-u.jpg",
+  },
+];
 
 export const experience = [
   { period: "Now", title: "Open to internships", organisation: "", description: "Looking for internship opportunities in full-stack development and AI/ML." },

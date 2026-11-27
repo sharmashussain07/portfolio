@@ -37,73 +37,39 @@ export default function HeroAnimated({ profile, social }: HeroAnimatedProps) {
   return (
     <section id="about" className="hero">
       {/* 01 — INTRODUCTION top meta */}
-      <motion.div
-        className="meta mono"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: easeEditorial, delay: 0.05 }}
-      >
+      <div className="meta mono hero-meta-anim">
         <span className="red">01 — INTRODUCTION</span>
         <span>{profile.role}</span>
         <span>{profile.location}</span>
-      </motion.div>
+      </div>
 
       <div className="hero-grid">
         <div className="hero-text">
           {/* Main Heading with line-by-line clip-mask reveal */}
           <h1 aria-label={`${profile.first} ${profile.last}`}>
-            <span className="line-mask">
-              <motion.span
-                variants={maskRevealVariants}
-                initial="hidden"
-                animate="visible"
-                custom={0.12}
-              >
-                {profile.first}
-              </motion.span>
+            <span className="hero-title-line">
+              <span>{profile.first}</span>
             </span>
-            <span className="line-mask">
-              <motion.span
-                variants={maskRevealVariants}
-                initial="hidden"
-                animate="visible"
-                custom={0.24}
-              >
+            <span className="hero-title-line">
+              <span>
                 {profile.last}
                 <span className="red">.</span>
-              </motion.span>
+              </span>
             </span>
           </h1>
 
           {/* Lead biography text */}
-          <motion.p
-            className="lead"
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: easeEditorial, delay: 0.45 }}
-          >
-            {profile.bio}
-          </motion.p>
+          <p className="lead hero-lead-anim">{profile.bio}</p>
 
           {/* Status badge with pulsing indicator */}
-          <motion.p
-            className="status mono"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: easeEditorial, delay: 0.6 }}
-          >
+          <p className="status mono hero-status-anim">
             <span className="dot" aria-hidden="true" />
             {profile.currentStatus.toUpperCase()}
-          </motion.p>
+          </p>
         </div>
 
         {/* Profile portrait with scale, fade, and upward entrance */}
-        <motion.figure
-          className="portrait"
-          variants={portraitVariants}
-          initial="hidden"
-          animate="visible"
-        >
+        <figure className="portrait hero-portrait-anim">
           {profile.portrait ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -115,7 +81,7 @@ export default function HeroAnimated({ profile, social }: HeroAnimatedProps) {
               SH
             </div>
           )}
-        </motion.figure>
+        </figure>
       </div>
 
       {/* Hero facts grid with staggered reveal */}

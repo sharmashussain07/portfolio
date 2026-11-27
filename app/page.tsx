@@ -144,11 +144,25 @@ export default function Home() {
               <div className="award">
                 <div className="big red">{a.headline}</div>
                 <div className="award-card">
-                  <div className="mono muted">{a.event.toUpperCase()}</div>
+                  <div className="mono muted">
+                    {a.event.toUpperCase()}
+                    {a.date ? ` — ${a.date.toUpperCase()}` : ""}
+                  </div>
                   <h3>
                     {a.event} — {a.result}
                   </h3>
+                  {a.description && <p className="muted">{a.description}</p>}
                   <span className="badge mono">WINNER</span>
+                  {a.image && (
+                    <div className="award-photo">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={getAssetPath(a.image)}
+                        alt={`${a.event} Winner Certificate`}
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
             </MotionReveal>
