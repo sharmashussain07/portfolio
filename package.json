@@ -1,8 +1,25 @@
 {
   "name": "sarmas-portfolio",
   "version": "1.0.0",
+  "description": "Personal developer portfolio of Sarmas Hussain — Full-Stack Developer & AI/ML Enthusiast",
+  "author": "Sarmas Hussain",
+  "license": "MIT",
+  "homepage": "https://sharmashussain07.github.io/portfolio/",
   "private": true,
-  "scripts": { "dev": "next dev", "build": "next build", "start": "next start" },
-  "dependencies": { "next": "15.5.29", "react": "^19.0.0", "react-dom": "^19.0.0" },
-  "devDependencies": { "@types/node": "^20", "@types/react": "^19", "@types/react-dom": "^19", "typescript": "^5" }
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "15.5.29",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
 }
