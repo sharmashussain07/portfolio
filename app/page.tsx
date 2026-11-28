@@ -79,34 +79,51 @@ export default function Home() {
           {featuredProjects.map((p, i) => (
             <MotionReveal key={p.id} delay={i * 0.1}>
               <article className="feature">
+                {/* Left: Project Heading & Key Metadata */}
+                <div className="feature-head">
+                  <div className="mono muted meta-line">
+                    <span className="red">{p.projectNumber || `P-0${i + 1}`}</span>
+                    {p.year && <span> — {p.year}</span>}
+                    {p.status && <span> / {p.status.toUpperCase()}</span>}
+                  </div>
+                  <h3>{p.title}</h3>
+                  {p.subtitle && <p className="subtitle mono red">{p.subtitle}</p>}
+                  {p.category && !p.subtitle && <div className="mono red">{p.category}</div>}
+                  {p.team && (
+                    <p className="team-line mono muted">
+                      Team: <span className="team-name">{p.team}</span>
+                    </p>
+                  )}
+                  {p.role && <p className="role-line mono muted">Role: {p.role}</p>}
+                </div>
+
+                {/* Center: Large Project Preview */}
                 <div className="shot">
                   {p.image ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={getAssetPath(p.image)}
-                      alt={`${p.title} screenshot`}
+                      alt={`${p.title} preview`}
                       loading="lazy"
                     />
                   ) : (
                     <span className="mono">{p.title}</span>
                   )}
                 </div>
+
+                {/* Right: Project Information, Capabilities & Tech Stack */}
                 <div className="info">
-                  <div className="mono muted">
-                    {String(i + 1).padStart(2, "0")}
-                    {p.status ? ` / ${p.status.toUpperCase()}` : ""}
-                  </div>
-                  <h3>{p.title}</h3>
-                  {p.category && <div className="mono red">{p.category}</div>}
-                  {p.description && <p>{p.description}</p>}
+                  {p.description && <p className="desc">{p.description}</p>}
                   {p.bullets && (
-                    <ul className="bul">
-                      {p.bullets.map((b) => (
-                        <li key={b}>{b}</li>
-                      ))}
-                    </ul>
+                    <div className="feature-bullets">
+                      <div className="mono muted subhead">KEY CAPABILITIES</div>
+                      <ul className="bul">
+                        {p.bullets.map((b) => (
+                          <li key={b}>{b}</li>
+                        ))}
+                      </ul>
+                    </div>
                   )}
-                  {p.role && <p className="muted">Role: {p.role}</p>}
                   <Tags items={p.technologies} />
                   <Links p={p} />
                 </div>

@@ -608,13 +608,52 @@ h3 {
 .feature {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  gap: 24px;
+  gap: 28px;
   border-top: 1px solid var(--ink);
-  padding-top: 24px;
+  padding: 36px 0;
+  align-items: start;
+}
+
+.feature-head {
+  grid-column: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-head .meta-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.feature-head h3 {
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.feature-head .subtitle {
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.feature-head .team-line,
+.feature-head .role-line {
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.feature-head .team-name {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .shot {
-  grid-column: 1 / 8;
+  grid-column: 4 / 9;
   aspect-ratio: 16 / 10;
   background: var(--ink);
   color: var(--paper);
@@ -622,8 +661,9 @@ h3 {
   align-items: flex-end;
   padding: 16px;
   overflow: hidden;
-  font-size: clamp(28px, 5vw, 64px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border-radius: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(13, 13, 13, 0.1);
 }
 
 .shot:has(img) {
@@ -645,19 +685,39 @@ h3 {
 }
 
 .shot:hover img {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .info {
-  grid-column: 8 / 13;
+  grid-column: 9 / 13;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+}
+
+.info .desc {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.feature-bullets .subhead {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
 }
 
 .bul {
   padding-left: 18px;
   list-style: square;
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bul li::marker {
+  color: var(--red);
 }
 
 .tags,
@@ -670,6 +730,7 @@ h3 {
 .tags li {
   border: 1px solid var(--ink);
   padding: 3px 8px;
+  font-size: 11px;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
@@ -946,9 +1007,15 @@ footer a:hover {
     grid-column: 1 / 13;
   }
 
+  .feature-head,
   .feature .shot,
   .feature .info {
     grid-column: 1 / 13;
+  }
+
+  .feature {
+    gap: 20px;
+    padding: 24px 0;
   }
 
   .skills,
