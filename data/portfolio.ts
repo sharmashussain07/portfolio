@@ -26,6 +26,7 @@ export type Project = {
   demoUrl?: string;
   privateLabel?: string;
   awardLabel?: string;
+  badge?: string;
 };
 
 export const profile = {
@@ -74,18 +75,6 @@ export const skills = [
 
 export const featuredProjects: Project[] = [
   {
-    id: "nishaan",
-    title: "NISHAAN",
-    projectNumber: "P-01",
-    year: "2026",
-    status: "Featured",
-    category: "AI & Forensics",
-    description: "AI-powered forensic witness description and 3D facial composite system.",
-    privateLabel: "Private repository",
-    image: "/images/projects/nishaan.png",
-    technologies: ["AI/ML", "Next.js", "Python", "Computer Vision"],
-  },
-  {
     id: "rift",
     title: "RIFT",
     projectNumber: "P-05",
@@ -93,6 +82,7 @@ export const featuredProjects: Project[] = [
     subtitle: "Service-dependency blast-radius analyzer",
     status: "In Development",
     category: "Distributed Systems & Graph Analysis",
+    badge: "CURRENTLY BUILDING",
     description:
       'RIFT answers the question "if this service fails, what else breaks?" It imports Jaeger or OTLP traces and rebuilds the microservice call graph. Then it scores health and criticality and simulates failures to show the blast radius, likely root causes and mitigations.',
     bullets: [
@@ -103,6 +93,18 @@ export const featuredProjects: Project[] = [
     team: "Team Low Cortisol",
     technologies: ["Python", "NetworkX", "TypeScript", "Vite", "Docker"],
     image: "/images/projects/rift.png",
+  },
+  {
+    id: "nishaan",
+    title: "NISHAAN",
+    projectNumber: "P-01",
+    year: "2026",
+    status: "Featured",
+    category: "AI & Forensics",
+    description: "AI-powered forensic witness description and 3D facial composite system.",
+    privateLabel: "Private repository",
+    image: "/images/projects/nishaan.png",
+    technologies: ["AI/ML", "Next.js", "Python", "Computer Vision"],
   },
 ];
 

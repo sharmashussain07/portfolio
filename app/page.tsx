@@ -72,64 +72,86 @@ export default function Home() {
         <HeroAnimated profile={profile} social={social} />
 
         {/* Selected Work */}
-        <section id="work">
-          <MotionReveal>
-            <Heading n="02" title="Selected projects" blurb="Work that shows how I build." />
-          </MotionReveal>
-          {featuredProjects.map((p, i) => (
-            <MotionReveal key={p.id} delay={i * 0.1}>
-              <article className="feature">
-                {/* Left: Project Heading & Key Metadata */}
-                <div className="feature-head">
-                  <div className="mono muted meta-line">
-                    <span className="red">{p.projectNumber || `P-0${i + 1}`}</span>
-                    {p.year && <span> — {p.year}</span>}
-                    {p.status && <span> / {p.status.toUpperCase()}</span>}
-                  </div>
-                  <h3>{p.title}</h3>
-                  {p.subtitle && <p className="subtitle mono red">{p.subtitle}</p>}
-                  {p.category && !p.subtitle && <div className="mono red">{p.category}</div>}
-                  {p.team && (
-                    <p className="team-line mono muted">
-                      Team: <span className="team-name">{p.team}</span>
-                    </p>
-                  )}
-                  {p.role && <p className="role-line mono muted">Role: {p.role}</p>}
-                </div>
+        <section id="work" className="work-section">
+          <div className="work-grid">
+            {/* Left Column: Sticky Section Head */}
+            <div className="block-head">
+              <MotionReveal>
+                <div className="sec-num">02</div>
+                <h2>Selected projects</h2>
+                <p className="muted">What I&rsquo;m building now and my featured projects.</p>
+              </MotionReveal>
+            </div>
 
-                {/* Center: Large Project Preview */}
-                <div className="shot">
-                  {p.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={getAssetPath(p.image)}
-                      alt={`${p.title} preview`}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span className="mono">{p.title}</span>
-                  )}
-                </div>
-
-                {/* Right: Project Information, Capabilities & Tech Stack */}
-                <div className="info">
-                  {p.description && <p className="desc">{p.description}</p>}
-                  {p.bullets && (
-                    <div className="feature-bullets">
-                      <div className="mono muted subhead">KEY CAPABILITIES</div>
-                      <ul className="bul">
-                        {p.bullets.map((b) => (
-                          <li key={b}>{b}</li>
-                        ))}
-                      </ul>
+            {/* Right Column: Project Items */}
+            <div className="block-body">
+              {featuredProjects.map((p, i) => (
+                <MotionReveal key={p.id} delay={i * 0.1}>
+                  <article className="project-item">
+                    {/* Left: Project Preview Shot with Status Badge */}
+                    <div className="project-shot">
+                      {p.badge && <div className="badge-building mono">{p.badge}</div>}
+                      {p.image ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={getAssetPath(p.image)}
+                          alt={`${p.title} preview`}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <span className="mono">{p.title}</span>
+                      )}
                     </div>
-                  )}
-                  <Tags items={p.technologies} />
-                  <Links p={p} />
-                </div>
-              </article>
-            </MotionReveal>
-          ))}
+
+                    {/* Right: Project Information, Capabilities & Tech Stack */}
+                    <div className="project-info">
+                      <div className="idx-line mono">
+                        <span className="p-num">{p.projectNumber || `P-0${i + 1}`}</span>
+                        <span className="p-meta">
+                          {p.year}
+                          {p.status ? ` · ${p.status.toUpperCase()}` : ""}
+                        </span>
+                      </div>
+                      <h3>{p.title}</h3>
+                      {p.subtitle && <p className="sub">{p.subtitle}</p>}
+                      {p.category && !p.subtitle && <div className="sub mono red">{p.category}</div>}
+                      {p.description && <p className="desc">{p.description}</p>}
+                      {p.bullets && (
+                        <ul className="pts">
+                          {p.bullets.map((b) => (
+                            <li key={b}>{b}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {(p.team || (p.technologies && p.technologies.length > 0)) && (
+                        <div className="kv mono">
+                          {p.team && (
+                            <div className="kv-item">
+                              <span className="kv-k">Team</span>
+                              <span className="kv-v">{p.team}</span>
+                            </div>
+                          )}
+                          {p.technologies && p.technologies.length > 0 && (
+                            <div className="kv-item">
+                              <span className="kv-k">Stack</span>
+                              <div className="kv-tags">
+                                {p.technologies.map((t) => (
+                                  <span key={t} className="tag">
+                                    {t}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                      <Links p={p} />
+                    </div>
+                  </article>
+                </MotionReveal>
+              ))}
+            </div>
+          </div>
         </section>
 
         {/* Core Technical Competencies */}
