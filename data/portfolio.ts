@@ -27,23 +27,24 @@ export type Project = {
   privateLabel?: string;
   awardLabel?: string;
   badge?: string;
+  featured?: boolean;
 };
 
 export const profile = {
   name: "Sarmas Hussain",
   first: "Sarmas",
   last: "Hussain",
-  role: "Full-Stack Developer | AI/ML Enthusiast",
-  bio: "Engineering student building practical projects with AI/ML and full-stack technologies.",
+  role: "Aspiring Software Developer | AI/ML & Full-Stack",
+  bio: "BE Computer Science & Engineering (AI & ML) student at Ballari Institute of Technology and Management, building practical AI/ML systems and full-stack web applications.",
   location: "India",
   currentStatus: "Open to internships",
-  portrait: "/images/profile/sarmas.jpg", // e.g. "/images/profile/sarmas.jpg" once supplied
-  resume: null as string | null,   // e.g. "/resume/sarmas-hussain.pdf" once supplied
+  portrait: "/images/profile/sarmas.jpg",
+  resume: null as string | null,
   facts: [
-    { label: "Focus", value: "Full-stack development and AI/ML projects" },
-    { label: "Study", value: "BE CSE (AIML), Ballari Institute of Technology and Management" },
-    { label: "Now", value: "Building projects and improving development skills" },
-    { label: "Status", value: "Open to internship opportunities" },
+    { label: "Focus", value: "Full-stack web apps and applied AI/ML systems" },
+    { label: "Study", value: "BE CSE (AI & ML), Ballari Institute of Technology and Management" },
+    { label: "Building", value: "VYRON (Supply chain risk intelligence) & RIFT" },
+    { label: "Status", value: "Open to software & AI/ML internship opportunities" },
   ],
 };
 
@@ -66,11 +67,42 @@ export const socialLinks = [
 export const email = "hussainashrafi6363@gmail.com";
 
 export const skills = [
-  { marker: "A", category: "Programming", title: "Languages", items: ["Python", "JavaScript"] },
-  { marker: "B", category: "Frontend", title: "Web interfaces", items: ["React", "Next.js"] },
-  { marker: "C", category: "AI & ML", title: "Machine learning", items: ["AI/ML"] },
-  { marker: "D", category: "Workflow", title: "Version control", items: ["Git", "GitHub"] },
-  { marker: "E", category: "Tooling", title: "Containers", items: ["Docker"] },
+  {
+    marker: "A",
+    category: "Programming",
+    title: "Languages",
+    items: ["Python", "TypeScript", "JavaScript"],
+  },
+  {
+    marker: "B",
+    category: "Frontend",
+    title: "Web interfaces",
+    items: ["React", "Next.js", "Vite", "HTML & CSS"],
+  },
+  {
+    marker: "C",
+    category: "Backend",
+    title: "APIs & Realtime",
+    items: ["FastAPI", "Node.js", "Express", "Socket.IO"],
+  },
+  {
+    marker: "D",
+    category: "AI & ML",
+    title: "Applied intelligence",
+    items: ["RAG (ChromaDB)", "Sentence Transformers", "Groq LLM", "NetworkX"],
+  },
+  {
+    marker: "E",
+    category: "Data",
+    title: "Storage & Pipelines",
+    items: ["SQLite", "CSV Pipelines", "RSS / Feed Ingestion"],
+  },
+  {
+    marker: "F",
+    category: "Tooling",
+    title: "Workflow & Ops",
+    items: ["Git & GitHub", "Docker", "REST APIs"],
+  },
 ];
 
 export const featuredProjects: Project[] = [
@@ -135,6 +167,48 @@ export const experience = [
 ];
 
 export const personalProjects: Project[] = [
-  { id: "bitm-bus-tracker", title: "BITM-BUS-TRACKER" },
-  { id: "redbloom", title: "RedBloom" },
+  {
+    id: "vyron",
+    title: "VYRON",
+    subtitle: "See risks before they disrupt.",
+    category: "Featured · AI & Supply Chain",
+    status: "Active",
+    featured: true,
+    description:
+      "AI-powered supply chain intelligence platform for supplier monitoring, recall detection, and predictive risk intelligence. Watches news disruptions and recall notices, matches events to your supplier catalog via RAG, scores risk, and generates resolution plans with backup suppliers and ready-to-send emails.",
+    bullets: [
+      "Upload → Scan → Review → Resolve workflow with Ask VYRON tool-using chat assistant",
+      "Local ONNX all-MiniLM-L6-v2 embeddings in ChromaDB + Groq LLM reasoning",
+      "Single-origin FastAPI server serving REST APIs and plain HTML/CSS/JS SPA",
+    ],
+    technologies: ["FastAPI", "ChromaDB", "Groq LLM", "SQLite", "JavaScript"],
+    sourceUrl: "https://github.com/sharmashussain07/VYRON",
+  },
+  {
+    id: "nexora",
+    title: "NEXORA",
+    category: "AI & OSINT · Personal",
+    description:
+      "Local digital-footprint investigation workspace for collecting public articles and examining claim, source, author, and temporal relationships with traceable evidence and NetworkX community graphs.",
+    technologies: ["Python", "FastAPI", "Sentence Transformers", "NetworkX"],
+    sourceUrl: "https://github.com/sharmashussain07/NEXORA",
+  },
+  {
+    id: "bitm-bus-tracker",
+    title: "BITM-BUS-TRACKER",
+    category: "Full-Stack · Campus",
+    description:
+      "Live college bus tracking platform for BITM with role-based Student, Driver, and Admin dashboards, digital QR bus passes, Leaflet maps, and real-time Socket.IO telemetry.",
+    technologies: ["React", "TypeScript", "Express", "Socket.IO", "Leaflet"],
+    sourceUrl: "https://github.com/sharmashussain07/BITM-BUS-TRACKER",
+  },
+  {
+    id: "redbloom",
+    title: "RedBloom",
+    category: "Interactive Web · Personal",
+    description:
+      "Interactive webcam-based web experience that tracks hand gestures in real time on an HTML5 canvas to control and animate a blooming flower.",
+    technologies: ["JavaScript", "HTML5 Canvas", "CSS"],
+    sourceUrl: "https://github.com/sharmashussain07/RedBloom",
+  },
 ];

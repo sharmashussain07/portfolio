@@ -167,7 +167,11 @@ export default function Home() {
                   <span>{s.category.toUpperCase()}</span>
                 </div>
                 <h3>{s.title}</h3>
-                <p>{s.items.join(", ")}</p>
+                <ul className="skill-list">
+                  {s.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
               </StaggerItem>
             ))}
           </StaggerContainer>
@@ -228,21 +232,97 @@ export default function Home() {
         </section>
 
         {/* Personal Projects */}
-        <section id="projects">
-          <MotionReveal>
-            <Heading n="06" title="Personal projects" />
-          </MotionReveal>
-          <StaggerContainer className="cards" stagger={0.08}>
-            {personalProjects.map((p) => (
-              <StaggerItem key={p.id} className="card">
-                <div className="mono muted">PROJECT</div>
-                <h3>{p.title}</h3>
-                {p.description && <p>{p.description}</p>}
-                <Tags items={p.technologies} />
-                <Links p={p} />
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
+        <section id="projects" className="projects-section">
+          <div className="work-grid">
+            <div className="block-head">
+              <MotionReveal>
+                <div className="sec-num">06</div>
+                <h2>Personal projects</h2>
+                <p className="muted">Side projects, AI platforms, and full-stack builds.</p>
+              </MotionReveal>
+            </div>
+
+            <div className="block-body">
+              {personalProjects
+                .filter((p) => p.featured)
+                .map((p) => {
+                  const href = p.demoUrl || p.sourceUrl || "#projects";
+                  return (
+                    <MotionReveal key={p.id}>
+                      <a
+                        className="card featured-personal-card"
+                        href={href}
+                        {...(href.startsWith("http") ? ext : {})}
+                      >
+                        <div className="card-top mono">
+                          <span className="red">{p.category?.toUpperCase() || "FEATURED PROJECT"}</span>
+                          {p.status && <span className="muted">{p.status.toUpperCase()}</span>}
+                        </div>
+                        <div className="featured-personal-head">
+                          <h4>{p.title}</h4>
+                          {p.subtitle && <p className="featured-sub">{p.subtitle}</p>}
+                        </div>
+                        {p.description && <p className="card-desc">{p.description}</p>}
+                        {p.bullets && (
+                          <ul className="pts featured-pts">
+                            {p.bullets.map((b) => (
+                              <li key={b}>{b}</li>
+                            ))}
+                          </ul>
+                        )}
+                        <div className="foot">
+                          <span className="tags">
+                            {p.technologies?.map((t) => (
+                              <span key={t} className="tag">
+                                {t}
+                              </span>
+                            ))}
+                          </span>
+                          <span className="card-arrow mono" aria-hidden="true">
+                            GITHUB ↗
+                          </span>
+                        </div>
+                      </a>
+                    </MotionReveal>
+                  );
+                })}
+
+              <StaggerContainer className="personal" stagger={0.08}>
+                {personalProjects
+                  .filter((p) => !p.featured)
+                  .map((p) => {
+                    const href = p.demoUrl || p.sourceUrl || "#projects";
+                    return (
+                      <StaggerItem key={p.id} className="personal-item">
+                        <a
+                          className="card"
+                          href={href}
+                          {...(href.startsWith("http") ? ext : {})}
+                        >
+                          <span className="mono muted card-cat">
+                            {p.category || "PROJECT"}
+                          </span>
+                          <h4>{p.title}</h4>
+                          {p.description && <p className="card-desc">{p.description}</p>}
+                          <div className="foot">
+                            <span className="tags">
+                              {p.technologies?.map((t) => (
+                                <span key={t} className="tag">
+                                  {t}
+                                </span>
+                              ))}
+                            </span>
+                            <span className="card-arrow" aria-hidden="true">
+                              ↗
+                            </span>
+                          </div>
+                        </a>
+                      </StaggerItem>
+                    );
+                  })}
+              </StaggerContainer>
+            </div>
+          </div>
         </section>
 
         {/* Contact */}

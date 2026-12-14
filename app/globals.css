@@ -938,7 +938,179 @@ h3 {
 }
 
 .tile h3 {
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.skill-list {
+  list-style: none;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink);
+  transition: color 0.25s var(--ease);
+}
+
+.tile:hover .skill-list {
+  color: var(--paper);
+}
+
+/* ==========================================================================
+   Personal Projects (06 — Swiss Editorial Card Grid)
+   ========================================================================== */
+
+.projects-section {
+  padding: clamp(56px, 9vw, 120px) var(--pad);
+}
+
+.personal {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.personal-item {
+  display: flex;
+}
+
+.personal .card,
+.featured-personal-card {
+  width: 100%;
+  border: 1px solid var(--ink);
+  padding: 22px;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: transparent;
+  color: var(--ink);
+  transition: background 0.25s var(--ease),
+              color 0.25s var(--ease),
+              border-color 0.25s var(--ease),
+              transform 0.25s var(--ease),
+              box-shadow 0.25s var(--ease);
+}
+
+.personal .card:hover,
+.featured-personal-card:hover {
+  background: var(--red);
+  color: #fff;
+  border-color: var(--red);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(226, 35, 26, 0.16);
+  z-index: 2;
+}
+
+.personal .card .card-cat {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.personal .card h4 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 12px 0 4px;
+}
+
+.personal .card .card-desc,
+.featured-personal-card .card-desc {
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+
+.personal .card .foot,
+.featured-personal-card .foot {
   margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.personal .card .foot .tags,
+.featured-personal-card .foot .tags {
+  gap: 5px;
+}
+
+.card-arrow {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease);
+}
+
+.card:hover .card-arrow {
+  transform: translate(2px, -2px);
+}
+
+.card:hover .tag {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+  background: transparent;
+}
+
+.card:hover .red,
+.card:hover .muted {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Featured Personal Project Card (VYRON) */
+.featured-personal-card {
+  min-height: 0;
+  padding: clamp(22px, 3vw, 32px);
+  margin-bottom: 24px;
+}
+
+.featured-personal-card .card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.featured-personal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-top: 4px;
+}
+
+.featured-personal-head h4 {
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.featured-personal-head .featured-sub {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+
+.featured-personal-card:hover .featured-sub {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.featured-pts {
+  margin: 6px 0 2px;
+}
+
+.featured-personal-card:hover .pts li {
+  color: #fff;
+}
+
+.featured-personal-card:hover .pts li::before {
+  background: #fff;
 }
 
 /* ==========================================================================
@@ -1143,7 +1315,8 @@ footer a:hover {
   }
 
   .skills,
-  .cards {
+  .cards,
+  .personal {
     grid-template-columns: repeat(2, 1fr);
   }
 
@@ -1173,7 +1346,8 @@ footer a:hover {
 
   .facts,
   .skills,
-  .cards {
+  .cards,
+  .personal {
     grid-template-columns: 1fr;
   }
 
