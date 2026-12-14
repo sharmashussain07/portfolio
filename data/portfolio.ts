@@ -170,7 +170,7 @@ export const achievements: Achievement[] = [
     event: "Second Place – Competition Achievement",
     result: "2nd Place",
     headline: "2nd",
-    category: "Competition · Team Achievement",
+    category: "Competition",
     badge: "2ND PLACE",
     description:
       "Achieved Second Place as a team, demonstrating collaboration, technical problem-solving and project development skills.",
