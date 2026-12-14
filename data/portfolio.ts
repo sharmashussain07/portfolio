@@ -145,6 +145,7 @@ export type Achievement = {
   result: string;
   headline: string;
   category?: string;
+  organizer?: string;
   badge?: string;
   description?: string;
   date?: string;
@@ -154,10 +155,11 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
-    event: "Future U",
+    event: "Future U — 1st Place",
     result: "1st Place",
     headline: "1st",
     category: "Hackathon",
+    organizer: "SOPHYRA & Ballari Institute of Technology and Management",
     badge: "WINNER",
     description: "2-Day AI Product Building Hackathon organised by SOPHYRA & BITM.",
     date: "August 2026",
@@ -165,13 +167,13 @@ export const achievements: Achievement[] = [
     imageAlt: "Future U 1st Place team holding winner certificates",
   },
   {
-    event: "Second Place – Team Achievement",
+    event: "Second Place – Competition Achievement",
     result: "2nd Place",
     headline: "2nd",
-    category: "Competition / Achievement",
-    badge: "SECOND PLACE",
+    category: "Competition · Team Achievement",
+    badge: "2ND PLACE",
     description:
-      "Secured Second Place in a competition as part of a collaborative team effort. This achievement reflects our teamwork, technical skills, problem-solving abilities and dedication.",
+      "Achieved Second Place as a team, demonstrating collaboration, technical problem-solving and project development skills.",
     image: "/images/achievements/second-place.jpg",
     imageAlt: "Team standing together holding the Second Place Certificate of Excellence",
   },

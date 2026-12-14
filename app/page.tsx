@@ -179,11 +179,19 @@ export default function Home() {
         </section>
 
         {/* Achievements */}
-        <section id="achievements">
-          <MotionReveal>
-            <Heading n="04" title="Achievements" />
-          </MotionReveal>
-          <AchievementsList items={achievements} />
+        <section id="achievements" className="achievements-section">
+          <div className="work-grid">
+            <div className="block-head">
+              <MotionReveal>
+                <div className="sec-num">04</div>
+                <h2>Achievements</h2>
+                <p className="muted">Hackathon wins and team competition highlights.</p>
+              </MotionReveal>
+            </div>
+            <div className="block-body">
+              <AchievementsList items={achievements} />
+            </div>
+          </div>
         </section>
 
         {/* Technical Experience */}

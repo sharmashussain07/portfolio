@@ -23,41 +23,54 @@ export default function AchievementsList({ items }: { items: Achievement[] }) {
 
   return (
     <>
-      <div className="awards-list">
+      <div className="wins">
         {items.map((a, i) => (
-          <MotionReveal key={a.event} delay={i * 0.08}>
-            <div className="award">
-              <div className="big red">{a.headline}</div>
-              <div className="award-card">
-                <div className="mono muted award-meta">
-                  {(a.category || a.event).toUpperCase()}
-                  {a.date ? ` — ${a.date.toUpperCase()}` : ""}
+          <MotionReveal key={a.event} delay={i * 0.08} className="win-card-wrap">
+            <article className="win-card">
+              {a.image && (
+                <button
+                  type="button"
+                  className="win-photo"
+                  onClick={() => setSelected(a)}
+                  aria-label={`Open larger view of ${a.event}`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={getAssetPath(a.image)}
+                    alt={a.imageAlt || `${a.event} — ${a.result}`}
+                    loading="lazy"
+                  />
+                  <span className="win-tag mono" aria-hidden="true">
+                    WINNING MOMENT
+                  </span>
+                </button>
+              )}
+
+              <div className="win-body">
+                <div className="win-meta mono muted">
+                  {a.date ? `${a.date.toUpperCase()} · ` : ""}
+                  {(a.category || "ACHIEVEMENT").toUpperCase()}
                 </div>
 
-                {a.image && (
-                  <button
-                    type="button"
-                    className="award-photo"
-                    onClick={() => setSelected(a)}
-                    aria-label={`Open larger view of ${a.event}`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={getAssetPath(a.image)}
-                      alt={a.imageAlt || `${a.event} — ${a.result}`}
-                      loading="lazy"
-                    />
-                    <span className="photo-zoom mono" aria-hidden="true">
-                      VIEW FULL ↗
-                    </span>
-                  </button>
-                )}
+                <div className="place">{a.headline}</div>
+                <h4>{a.event}</h4>
+                {a.organizer && <div className="org">{a.organizer}</div>}
+                {a.description && <p>{a.description}</p>}
 
-                <span className="badge mono">{a.badge || "WINNER"}</span>
-                <h3>{a.category === "Competition / Achievement" ? a.event : `${a.event} — ${a.result}`}</h3>
-                {a.description && <p className="muted">{a.description}</p>}
+                <div className="win-foot mono">
+                  <span className="red">{a.badge || a.result}</span>
+                  {a.image && (
+                    <button
+                      type="button"
+                      className="win-view mono"
+                      onClick={() => setSelected(a)}
+                    >
+                      VIEW PHOTO ↗
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
+            </article>
           </MotionReveal>
         ))}
       </div>
