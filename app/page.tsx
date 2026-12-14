@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import HeroAnimated from "@/components/HeroAnimated";
 import MotionReveal from "@/components/MotionReveal";
 import { StaggerContainer, StaggerItem } from "@/components/StaggerGroup";
+import AchievementsList from "@/components/AchievementsList";
 import {
   profile,
   navigation,
@@ -182,34 +183,7 @@ export default function Home() {
           <MotionReveal>
             <Heading n="04" title="Achievements" />
           </MotionReveal>
-          {achievements.map((a) => (
-            <MotionReveal key={a.event}>
-              <div className="award">
-                <div className="big red">{a.headline}</div>
-                <div className="award-card">
-                  <div className="mono muted">
-                    {a.event.toUpperCase()}
-                    {a.date ? ` — ${a.date.toUpperCase()}` : ""}
-                  </div>
-                  <h3>
-                    {a.event} — {a.result}
-                  </h3>
-                  {a.description && <p className="muted">{a.description}</p>}
-                  <span className="badge mono">WINNER</span>
-                  {a.image && (
-                    <div className="award-photo">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={getAssetPath(a.image)}
-                        alt={`${a.event} Winner Certificate`}
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            </MotionReveal>
-          ))}
+          <AchievementsList items={achievements} />
         </section>
 
         {/* Technical Experience */}
